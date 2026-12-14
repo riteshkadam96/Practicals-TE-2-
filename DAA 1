@@ -1,0 +1,27 @@
+def fibonacci_non_recursive(n) :
+    a, b = 0, 1
+    print("\nNon-Fibonacci Series : ")
+    for i in range(n) :
+        print(a, end = " ")
+        a, b = b , a + b
+
+def fibonacci_recursive(n) :
+    if n == 0 :
+        return 0
+    elif n == 1 :
+        return 1 
+    else :
+        return fibonacci_recursive(n - 1) + fibonacci_recursive(n - 2)
+
+n = int(input("Enter the number of terms : "))
+
+fibonacci_non_recursive(n)
+print("\n\nTime Complexity : O(n)")
+print("Space Complexity : O(1)")
+
+print("\nRecursive Fibonacci Series : ")
+for i in range(n) :
+    print(fibonacci_recursive(i), end = " ")
+
+print("\n\nTime Complexity : O(2^n)")
+print("Space Complexity : O(n)")
